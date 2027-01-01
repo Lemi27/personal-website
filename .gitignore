@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.vercel/
+.env*
+# working notes and research screenshots: may contain personal details, never committed
+/.notes/
