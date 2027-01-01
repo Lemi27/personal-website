@@ -1,5 +1,4 @@
 {
-  "_about": "The one content file the site reads from. 'check' says where each claim was verified. 'open' lists what Lemi still has to confirm. Neither is ever shown on the site. Add the resume by putting the PDF at assets/lemi-miyu-resume.pdf: the links appear on the next build.",
   "person": {
     "name": "Lemi Miyu",
     "line": "I build software and dig through data. I study Software Engineering at the University of Guelph, and I'm looking for a software or data internship for summer 2027.",
@@ -14,8 +13,7 @@
       "I study Software Engineering at the University of Guelph, with an emphasis in Artificial Intelligence, and I graduate in May 2028.",
       "I also teach robotics and coding classes, and before that I spent three seasons programming with FRC Team 4015.",
       "Away from the keyboard I follow soccer and hockey, and I like the analytics side of both."
-    ],
-    "open": ["Resume PDF without phone number"]
+    ]
   },
   "projects": [
     {
@@ -44,8 +42,7 @@
       "images": [
         { "src": "study-runner-gate", "focus": "50% 0", "alt": "Study Runner: a character with a backpack runs toward a study gate with three doors marked A, B and C", "note": "A study gate, a few steps before the question." },
         { "src": "study-runner-question", "alt": "The question 7 plus 5 at a study gate, with the answers 12, 9 and 11", "note": "The gate asks a card from your deck. Each door is an answer." }
-      ],
-      "check": "Commits read 2027-01-01. August 2026: 41 commits, 4 with a Claude co-author line (6cc5089, c304e9e, ff00228, 9399c59). 31 December 2026: 47 commits and 1 January 2027: 21, all 68 with a Claude co-author line. Motive, testing and who decided what shipped are Lemi's own account."
+      ]
     },
     {
       "id": "hall-of-fame",
@@ -75,8 +72,7 @@
       "images": [
         { "src": "hall-of-fame-milestones", "chart": true, "alt": "My scatter plot of career hits against home runs for 1,270 hitters. Of the 36 players past 3,000 hits or 500 home runs, 30 are in the Hall of Fame. Six are not: Barry Bonds, Sammy Sosa, Mark McGwire, Rafael Palmeiro, Gary Sheffield and Pete Rose", "note": "Career hits against home runs. The dotted lines mark 3,000 hits and 500 home runs. Of the 36 hitters past either one, 30 are in and the six named aren't." },
         { "src": "hall-of-fame-all-star", "chart": true, "alt": "My bar chart of the share of players inducted by number of All-Star selections: near zero up to 4, 19 percent at 5, 29 percent at 6, 56 percent at 7, and between 57 and 94 percent from 8 up", "note": "Share inducted by All-Star selections. n is the number of players in each bar." }
-      ],
-      "check": "Pipeline re-run 2027-01-01: 2,110 players, 131 inducted, r = 0.718, p = 0.0036 and 0.1631 all reproduced. Milestones: 30 of 36 hitters past 3,000 hits or 500 home runs are in (18 of 20, 15 of 20). Charts: every plotted value equal to the notebook's own code, and read back from the PNGs in the repo. Model figures are from the team's final report."
+      ]
     },
     {
       "id": "volunteerhub",
@@ -103,8 +99,7 @@
       "images": [
         { "src": "volunteerhub-completed", "alt": "The completed shifts list: one shift already reviewed and one with a Write Review button", "note": "Completed shifts. All names and shifts are made-up sample data." },
         { "src": "volunteerhub-review", "alt": "The form for reviewing a shift, with five stars and a text box", "note": "The review form, with made-up sample data." }
-      ],
-      "check": "Commits read 2027-01-01 from the clone. Lemi has three, under a Gmail and a school address: a0cd066 (23 November 2026, 1,951 lines added, mostly a lockfile) and two merges. It adds My Activity, Write Review and Review Submitted, their controller and router, the volunteer-only check, five queries and the reviews table with its uniqueness rule. Not in the commits: nine organizations, three demos, prototypes and dates, which are from the profile."
+      ]
     },
     {
       "id": "campus-connect",
@@ -129,8 +124,7 @@
       "images": [
         { "src": "campus-connect-profile", "focus": "left bottom", "alt": "A Campus Connect profile page for a made-up student called Avery Example", "note": "A profile page, with a made-up student. The matching page needs an API key, so it isn't shown." },
         { "src": "campus-connect-edit", "alt": "Part of the edit form: neatness 8, noise level 3, budget 750 and a made-up student's interests", "note": "The part of the profile the matching compares, with made-up answers." }
-      ],
-      "check": "Commits read 2027-01-01. Lemi: login page, first server.js, view and edit profile pages, dropdowns (2406a1b), graduation year (1544d17), /api/profile (56da1a2), match page request and dotenv (8bde9dc). Teammate: sign-up, profile saving, first match.html (d097539), the whole Gemini route (87cdf06) and its final prompt (eda3cbc)."
+      ]
     },
     {
       "id": "robot",
@@ -161,9 +155,7 @@
         { "src": "robot", "small": [240, 320], "alt": "FRC Team 4015's robot on the competition field, with red bumpers showing the number 4015.", "note": "The 2022 robot at a competition.", "credit": "Photo: event photographer, see watermark" },
         { "src": "robot-banner", "small": [401, 450], "alt": "A blue FIRST Robotics Competition banner that reads Winner, 2022 FIRST Ontario District Humber College Event, with a trophy and a plaque beside it", "note": "The winner's banner from the 2022 Humber College event." }
       ],
-      "award": { "title": "Winner, 2022 Humber College event", "text": "In March 2022 the team won the Humber College district event, as part of a three-team alliance." },
-      "check": "Five commits by Lemi, 22 to 24 February 2022; file headers credit Lemi and a teammate. Later commits by others. Event win: The Blue Alliance, Team 4015, Humber College, 5 March 2022, second pick of Alliance 1.",
-      "open": ["The photographer's name: only the word FIRST can be read in the watermark", "The original robot photo, since this copy is 240 by 320"]
+      "award": { "title": "Winner, 2022 Humber College event", "text": "In March 2022 the team won the Humber College district event, as part of a three-team alliance." }
     }
   ],
   "experience": [
