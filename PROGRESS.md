@@ -9,7 +9,7 @@ Work happens on `portfolio-build`. Nothing is merged or deployed.
 - Phase 2: 19 portfolios studied on desktop and mobile
 - Shared images, fonts, chart data and a dependency-free build script
 
-- Phase 3: `careers` direction built and reviewed
+- Phase 3: `careers` and `gate` directions built and reviewed
 
 ## Next
 - Phase 3: three homepage directions, then stop for a choice
