@@ -13,8 +13,8 @@ Work happens on `portfolio-build`. Nothing is merged or deployed.
 - Tested in Chromium (desktop and phone sizes) and Firefox: links, keyboard, contrast, reduced motion, no JavaScript, speed, titles
 - Files and history scanned for personal data; two early VolunteerHub screenshots dropped from commits that were never pushed
 - Branch pushed and pull request opened
-- Review fixes: VolunteerHub checked against the commits (Lemi built the pages too, not only the backend), nine organizations, Campus Connect result, plain chart title (30 of 36 hitters past either mark are in)
-- Robot photo and winner's banner added at their own size, metadata removed; event win checked on The Blue Alliance
+- Review fixes: VolunteerHub checked against the commits, described as the backend at Lemi's request, nine organizations, Campus Connect result, plain chart title (30 of 36 hitters past either mark are in)
+- Robot photo and winner's banner share one row near the top of the robot page, metadata removed; event win checked on The Blue Alliance
 
 ## Next
 - Stop until Lemi has reviewed it. Not merged, not deployed

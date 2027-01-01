@@ -5,8 +5,8 @@ export const paragraphs = (list) => (list ?? []).map((t) => `<p>${esc(t)}</p>`).
 // Charts have their own phone version with larger text; photos only get a smaller file.
 export const picture = (img, { root, sizes, eager }) => {
   const at = (suffix) => `${root}assets/img/${img.src}${suffix}.webp`;
-  // A small original is shown at its own size or less, never enlarged.
-  if (img.small) return `<img class="snap" style="--w:${img.small[0]}px" src="${at("")}" width="${img.small[0]}" height="${img.small[1]}" alt="${esc(img.alt)}">`;
+  // A small original is kept small by the styles around it.
+  if (img.small) return `<img class="snap" src="${at("")}" width="${img.small[0]}" height="${img.small[1]}" alt="${esc(img.alt)}">`;
   const load = eager ? 'fetchpriority="high"' : 'loading="lazy"';
   return img.chart
     ? `<picture><source media="(max-width: 639px)" srcset="${at("-800")}"><img src="${at("")}" alt="${esc(img.alt)}" ${load}></picture>`

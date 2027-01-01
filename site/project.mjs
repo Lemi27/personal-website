@@ -1,9 +1,18 @@
 import { esc, links, page, paragraphs, picture } from "./parts.mjs";
 
+const own = (img) => `
+  <figure>${picture(img, { root: "../" })}<figcaption>${esc(img.note)}${img.credit ? `<small>${esc(img.credit)}</small>` : ""}</figcaption></figure>`;
+
+// Two small originals share one row with the award text.
+const pair = (p) => `
+<section class="pair">${p.images.map(own).join("")}
+  <div class="won"><h2>${esc(p.award.title)}</h2><p>${esc(p.award.text)}</p></div>
+</section>`;
+
 const figure = (img, eager) => `
-<figure class="${img.chart ? "chart" : img.small ? "own" : "shot"}">
+<figure class="${img.chart ? "chart" : "shot"}">
   ${picture(img, { root: "../", eager, sizes: "(min-width: 1100px) 1100px, 100vw" })}
-  <figcaption>${esc(img.note)}${img.credit ? `<small>${esc(img.credit)}</small>` : ""}</figcaption>
+  <figcaption>${esc(img.note)}</figcaption>
 </figure>`;
 
 const part = (title, body, extra = "") => `
@@ -28,7 +37,7 @@ export default (site, p) => {
   <p class="lead">${esc(p.oneLine)}</p>
   ${p.links?.length ? `<p class="links">${links(p)}</p>` : ""}
 </div>
-${first ? figure(first, true) : ""}
+${p.award ? pair(p) : first ? figure(first, true) : ""}
 <dl class="facts">
   <div><dt>Who</dt><dd>${esc(p.team)}</dd></div>
   <div><dt>When</dt><dd>${esc(p.when)}</dd></div>
@@ -37,7 +46,7 @@ ${first ? figure(first, true) : ""}
 ${part("The problem", p.problem)}
 ${part("What I did", p.did)}
 ${part(esc(p.howTitle ?? "How it works"), p.how, code)}
-${second ? figure(second) : ""}
+${second && !p.award ? figure(second) : ""}
 <section class="decision">
   <h2><span>A decision</span> ${esc(p.decision.title)}</h2>
   <p>${esc(p.decision.body)}</p>
