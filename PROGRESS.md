@@ -14,6 +14,7 @@ Work happens on `portfolio-build`. Nothing is merged or deployed.
 - Files and history scanned for personal data; two early VolunteerHub screenshots dropped from commits that were never pushed
 - Branch pushed and pull request opened
 - Review fixes: VolunteerHub checked against the commits (Lemi built the pages too, not only the backend), nine organizations, Campus Connect result, plain chart title (30 of 36 hitters past either mark are in)
+- Robot photo and winner's banner added at their own size, metadata removed; event win checked on The Blue Alliance
 
 ## Next
 - Stop until Lemi has reviewed it. Not merged, not deployed
@@ -21,4 +22,5 @@ Work happens on `portfolio-build`. Nothing is merged or deployed.
 
 ## Waiting on Lemi
 - Resume PDF. Before committing it, check its text and metadata for a phone number or address
-- The robot photo: not in `~/projects/reference/robot-photo` or the attachments yet. Keep the 4015 bumper and the watermark, add a credit, strip metadata, never upscale
+- The photographer's name for the robot photo credit (only "FIRST" is readable in the watermark)
+- The original robot photo if there is one: this copy is 240 by 320, so it's shown small

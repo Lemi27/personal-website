@@ -1,9 +1,9 @@
 import { esc, links, page, paragraphs, picture } from "./parts.mjs";
 
 const figure = (img, eager) => `
-<figure class="${img.chart ? "chart" : "shot"}">
+<figure class="${img.chart ? "chart" : img.small ? "own" : "shot"}">
   ${picture(img, { root: "../", eager, sizes: "(min-width: 1100px) 1100px, 100vw" })}
-  <figcaption>${esc(img.note)}</figcaption>
+  <figcaption>${esc(img.note)}${img.credit ? `<small>${esc(img.credit)}</small>` : ""}</figcaption>
 </figure>`;
 
 const part = (title, body, extra = "") => `

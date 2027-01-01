@@ -138,6 +138,7 @@
       "kind": ["software"],
       "small": true,
       "oneLine": "The first drive code for FRC Team 4015's 2022 robot, in Java.",
+      "summary": "The team won its Humber College event that March.",
       "teamShort": "Team, shared credit on the drive code",
       "year": "2022",
       "team": "FRC Team 4015. A teammate and I share the credit on the first drive code, and others extended it later.",
@@ -150,15 +151,18 @@
         "title": "Two lines of arithmetic steer the whole robot",
         "body": "The drivetrain only knows throttle and turn. It doesn't know about the joystick, so the same method could take its numbers from a driver or from an autonomous routine."
       },
-      "result": ["The team kept building on that class through the 2022 season, adding gyro correction and encoders."],
+      "result": ["The team kept building on that class through the 2022 season, adding gyro correction and encoders.", "In March 2022 the team won the Humber College district event, as part of a three-team alliance."],
       "stack": ["Java", "WPILib", "Git"],
       "links": [
         { "label": "See the commit", "href": "https://github.com/team4015/FRC-Robot-2022-Rapid-React/commit/01a0786" },
         { "label": "See the robot code", "href": "https://github.com/team4015/FRC-Robot-2022-Rapid-React" }
       ],
-      "images": [],
-      "check": "Five commits by Lemi, 22 to 24 February 2022; file headers credit Lemi and a teammate. Later commits by others.",
-      "open": ["A photo of the robot, if Lemi has one"]
+      "images": [
+        { "src": "robot", "small": [240, 320], "alt": "FRC Team 4015's robot on the competition field, with red bumpers showing the number 4015.", "note": "The 2022 robot at a competition.", "credit": "Photo credit: see the watermark, bottom right." },
+        { "src": "robot-banner", "small": [401, 450], "alt": "A blue FIRST Robotics Competition banner that reads Winner, 2022 FIRST Ontario District Humber College Event, with a trophy and a plaque beside it", "note": "The winner's banner from the 2022 Humber College event." }
+      ],
+      "check": "Five commits by Lemi, 22 to 24 February 2022; file headers credit Lemi and a teammate. Later commits by others. Event win: The Blue Alliance, Team 4015, Humber College, 5 March 2022, second pick of Alliance 1.",
+      "open": ["The photographer's name: only the word FIRST can be read in the watermark", "The original robot photo, since this copy is 240 by 320"]
     }
   ],
   "experience": [

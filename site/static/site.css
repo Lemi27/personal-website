@@ -72,6 +72,8 @@ button.word:focus-visible { outline-color: var(--pink); outline-offset: 5px; }
 .tile.words { background: var(--berry-2); align-content: end; grid-template-rows: auto; }
 .tile.words h3 { font-size: 22px; }
 .tile.words .one { font-size: 17px; }
+.with-snap { display: grid; grid-template-columns: minmax(96px, 34%) minmax(0, 1fr); gap: 18px; align-items: end; }
+.with-snap .snap { width: 100%; height: auto; }
 .tile.match, .tile.match.words { background: var(--amber); color: var(--plum); }
 .tile.match:nth-child(even) { background: var(--amber-2); }
 
@@ -97,6 +99,12 @@ dd { margin: 0; }
 figure { margin: 24px 0 0; background: var(--wall-2); }
 figure.chart { background: var(--chart); }
 figure img { display: block; width: 100%; height: auto; }
+figure.own { padding: 24px var(--edge); background: var(--wall-2); }
+figure.own img { width: auto; max-width: 100%; }
+figure.own figcaption { padding: 14px 0 0; }
+figcaption small { display: block; margin-top: 6px; font-size: 14px; }
+/* On dense screens a small photo needs more of its pixels per centimetre to look sharp */
+@media (min-resolution: 1.5dppx) { figure.own img { width: calc(var(--w) * .75); } }
 figcaption { padding: 14px var(--edge) 18px; font-size: 16px; }
 .plain + figure { margin-top: 48px; }
 .facts { padding: 16px var(--edge) 0; }
@@ -120,7 +128,7 @@ footer a { display: inline-block; padding: 10px 0; }
 .reach a { font-weight: 650; }
 .reach a + a { margin-left: 20px; }
 
-@media (max-width: 359px) { :root { --big: 8.3vw; } header nav { gap: 2px 14px; } }
+@media (max-width: 359px) { :root { --big: 8.3vw; } header nav { gap: 2px 14px; } .tile.words h3 { font-size: 19px; } }
 @media (min-width: 640px) {
   :root { --edge: 7.5vw; --big: clamp(30px, 4.7vw, 88px); }
   header { padding-top: 16px; }
@@ -144,6 +152,10 @@ footer a { display: inline-block; padding: 10px 0; }
   [data-slot="narrow"], [data-slot="small"] { grid-column: span 5; }
   .tile .pic { aspect-ratio: auto; height: 36vw; }
   .tile[data-slot="lead"] .pic { height: 56vw; }
+  .tile .with-snap { grid-template-columns: 1fr; }
+  .with-snap .snap { width: 165px; }
+  figure.own { display: flex; align-items: flex-end; gap: 32px; padding-block: 40px; }
+  figure.own figcaption { max-width: 20em; padding: 0; }
   .tile.words .say { grid-row: 1 / -1; align-self: end; }
 
   .plain { display: grid; grid-template-columns: 4fr 8fr; column-gap: 32px; padding-top: 80px; }
