@@ -71,27 +71,27 @@
         { "label": "Read my notebook", "href": "https://github.com/Doomsbay/cis4020-hof/blob/main/notebooks/03_eda_visualizations.ipynb" },
         { "label": "See the repo", "href": "https://github.com/Doomsbay/cis4020-hof" }
       ],
-      "credit": "Data: Lahman Baseball Database, 2025 release, SABR, CC BY-SA 3.0. The charts are from my notebook, redrawn in this site's colours with the same values.",
+      "credit": "Data: Lahman Baseball Database, 2025 release, SABR, CC BY-SA 3.0. The charts are from my notebook, redrawn in this site's colours with the same values and a plainer title.",
       "images": [
-        { "src": "hall-of-fame-milestones", "chart": true, "alt": "My scatter plot of career hits against home runs for 1,270 hitters. Hall of Famers sit mostly to the upper right. Six players passed 3,000 hits or 500 home runs and are not in: Barry Bonds, Sammy Sosa, Mark McGwire, Rafael Palmeiro, Gary Sheffield and Pete Rose", "note": "Hits against home runs. The named players passed a milestone and still aren't in." },
+        { "src": "hall-of-fame-milestones", "chart": true, "alt": "My scatter plot of career hits against home runs for 1,270 hitters. Of the 36 players past 3,000 hits or 500 home runs, 30 are in the Hall of Fame. Six are not: Barry Bonds, Sammy Sosa, Mark McGwire, Rafael Palmeiro, Gary Sheffield and Pete Rose", "note": "Career hits against home runs. The dotted lines mark 3,000 hits and 500 home runs. Of the 36 hitters past either one, 30 are in and the six named aren't." },
         { "src": "hall-of-fame-all-star", "chart": true, "alt": "My bar chart of the share of players inducted by number of All-Star selections: near zero up to 4, 19 percent at 5, 29 percent at 6, 56 percent at 7, and between 57 and 94 percent from 8 up", "note": "Share inducted by All-Star selections. n is the number of players in each bar." }
       ],
-      "check": "Pipeline re-run 2027-01-01: 2,110 players, 131 inducted, r = 0.718, p = 0.0036 and 0.1631 all reproduced. Charts: every plotted value equal to the notebook's own code, and read back from the PNGs in the repo. Model figures are from the team's final report."
+      "check": "Pipeline re-run 2027-01-01: 2,110 players, 131 inducted, r = 0.718, p = 0.0036 and 0.1631 all reproduced. Milestones: 30 of 36 hitters past 3,000 hits or 500 home runs are in (18 of 20, 15 of 20). Charts: every plotted value equal to the notebook's own code, and read back from the PNGs in the repo. Model figures are from the team's final report."
     },
     {
       "id": "volunteerhub",
       "name": "VolunteerHub",
       "kind": ["software"],
       "oneLine": "A volunteer-matching web app, built for United Way in Guelph as a course project.",
-      "summary": "I built the backend that lets volunteers track shifts, cancel them and review them afterwards.",
-      "teamShort": "Team, I built the activity and review backend",
+      "summary": "I built the part where volunteers track their shifts, cancel them and review them afterwards, from the pages to the database.",
+      "teamShort": "Team, I built the activity and review features",
       "year": "2026",
-      "team": "Team course project. I built the backend for volunteer activity and reviews.",
+      "team": "Team course project. I built the volunteer activity and review features.",
       "when": "October to December 2026",
       "problem": ["Volunteers need one place to find a shift, keep track of it and say how it went."],
-      "did": ["I built the Express and SQLite backend for what happens after a volunteer signs up: seeing registrations, cancelling them, and reviewing a completed shift."],
+      "did": ["I built what happens after a volunteer signs up for a shift: seeing registrations, cancelling them, and reviewing a completed shift.", "That covers the three pages, the Express routes behind them, and the SQLite queries and reviews table. Only logged-in volunteers can open them, and you can only cancel your own registrations."],
       "howTitle": "How we got there",
-      "how": ["We went from paper prototypes to Figma wireframes to a working app, with three client demos and input from more than nine community organizations."],
+      "how": ["We went from paper prototypes to Figma wireframes to a working app, with three client demos and input from nine community organizations."],
       "decision": {
         "title": "One review per completed shift, enforced twice",
         "body": "Before the form opens, and again when it's submitted, the server checks that this volunteer completed this shift and hasn't reviewed it. Under that, the database has a uniqueness rule on volunteer and shift, so even two submissions at once can't both be saved."
@@ -104,8 +104,7 @@
         { "src": "volunteerhub-completed", "alt": "The completed shifts list: one shift already reviewed and one with a Write Review button", "note": "Completed shifts. All names and shifts are made-up sample data." },
         { "src": "volunteerhub-review", "alt": "The form for reviewing a shift, with five stars and a text box", "note": "The review form, with made-up sample data." }
       ],
-      "check": "Code read and run locally from the zip Lemi supplied. The zip has no commit history, and the clone needs Lemi's login, so who wrote what rests on the profile. Nine organizations and three demos are from the profile.",
-      "open": ["Lemi's part against the commit history"]
+      "check": "Commits read 2027-01-01 from the clone. Lemi has three, under a Gmail and a school address: a0cd066 (23 November 2026, 1,951 lines added, mostly a lockfile) and two merges. It adds My Activity, Write Review and Review Submitted, their controller and router, the volunteer-only check, five queries and the reviews table with its uniqueness rule. Not in the commits: nine organizations, three demos, prototypes and dates, which are from the profile."
     },
     {
       "id": "campus-connect",
@@ -124,7 +123,7 @@
         "title": "Scales instead of blank boxes",
         "body": "Neatness and noise started as free-text boxes. I changed them to a choice from 1 to 10, so every profile answers those questions in the same form. I also changed a date box that was easy to misread, so it asks for graduation year."
       },
-      "result": ["By the end of the weekend you could sign up, fill in a profile and ask for matches. It's a hackathon prototype: there's no live version, and it stores passwords as plain text, which would have to change before anyone used it."],
+      "result": ["By the end of the weekend you could sign up, fill in a profile and ask for matches. It's a hackathon prototype, and there's no live version."],
       "stack": ["JavaScript", "Node.js", "Express", "MongoDB", "Bootstrap", "Gemini API"],
       "links": [{ "label": "Read the code", "href": "https://github.com/Lemi27/GDSC-Hacks-2025" }],
       "images": [

@@ -13,12 +13,12 @@ Work happens on `portfolio-build`. Nothing is merged or deployed.
 - Tested in Chromium (desktop and phone sizes) and Firefox: links, keyboard, contrast, reduced motion, no JavaScript, speed, titles
 - Files and history scanned for personal data; two early VolunteerHub screenshots dropped from commits that were never pushed
 - Branch pushed and pull request opened
+- Review fixes: VolunteerHub checked against the commits (Lemi built the pages too, not only the backend), nine organizations, Campus Connect result, plain chart title (30 of 36 hitters past either mark are in)
 
 ## Next
 - Stop until Lemi has reviewed it. Not merged, not deployed
 - Not tested: a real phone, Safari, a screen reader, a real link preview (needs the public address)
 
 ## Waiting on Lemi
-- VolunteerHub: clone it (needs a school login) so Lemi's part can be checked against the commits
-- Resume PDF, without phone number or address
-- A robot photo, if there is one
+- Resume PDF. Before committing it, check its text and metadata for a phone number or address
+- The robot photo: not in `~/projects/reference/robot-photo` or the attachments yet. Keep the 4015 bumper and the watermark, add a credit, strip metadata, never upscale
