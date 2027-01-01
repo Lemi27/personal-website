@@ -1,0 +1,142 @@
+@font-face { font-family: "Schibsted Grotesk"; src: url("assets/fonts/schibsted-var.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+
+/* Three sizes: --big for the name and sentence, --row for ledger rows, --text for the rest. Every height is a multiple of --r. */
+:root {
+  --ink: #12352A;
+  --ground: #E4EBE6;
+  --soft: #4B675D;
+  --rule: #B4C3BB;
+  --under: #8FA59B;
+  --r: 28px;
+  --big: 48px;
+  --row: 21px;
+  --text: 17px;
+  --label: 184px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, h4, p, ul, fieldset, legend, pre { margin: 0; padding: 0; border: 0; font: inherit; }
+html { background: var(--ground); color: var(--ink); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { font: 400 var(--text)/var(--r) "Schibsted Grotesk", system-ui, sans-serif; letter-spacing: -.005em; }
+ul { list-style: none; }
+b, strong { font-weight: 500; }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--under); text-decoration-thickness: 1px; text-underline-offset: 5px; }
+a:hover, button:hover .word { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+#projects:focus { outline: none; }
+::selection { background: var(--ink); color: var(--ground); }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 20px; top: -80px; padding: 8px 16px; background: var(--ink); color: var(--ground); z-index: 2; }
+.skip:focus { top: 12px; }
+
+.sheet { width: min(1200px, 100% - 96px); margin: 0 auto; padding: calc(var(--r) * 2) 0 calc(var(--r) * 3); }
+
+header { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: calc(var(--r) / 2); box-shadow: 0 1px var(--rule); }
+h1, .voice { font-size: var(--big); line-height: calc(var(--r) * 2); font-weight: 500; letter-spacing: -.028em; margin-left: -.05em; }
+nav a { display: block; padding: 10px 0; }
+h1 { font-size: 28px; line-height: var(--r); font-weight: 650; letter-spacing: -.02em; margin-left: 0; }
+.voice { padding-top: calc(var(--r) * 1.5); max-width: 23em; color: var(--ink); text-wrap: pretty; }
+.voice span { color: var(--soft); }
+
+h2, h4, .what, .team, .value, legend, output { color: var(--soft); }
+.group { display: grid; align-items: baseline; grid-template-columns: var(--label) minmax(0, 1fr); margin-top: calc(var(--r) * 2); }
+.plain li, h3, fieldset { font-size: var(--row); letter-spacing: -.004em; word-spacing: .03em; }
+.plain li { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
+.value, output, .group > h2 { line-height: 20px; }
+.value, output { font-size: var(--text); word-spacing: 0; letter-spacing: -.005em; font-variant-numeric: tabular-nums; }
+.value { text-align: right; white-space: nowrap; }
+
+/* The time control */
+#projects { scroll-margin-top: calc(var(--r) * -1); }
+.bar { padding-bottom: calc(var(--r) / 2); }
+fieldset { display: flex; align-items: baseline; min-width: 0; }
+legend { float: left; margin-right: 16px; }
+fieldset label { position: relative; margin-right: 24px; cursor: pointer; }
+fieldset input { position: absolute; inset: -8px -12px; width: calc(100% + 24px); height: 44px; margin: 0; opacity: 0; cursor: pointer; }
+fieldset label span { display: block; color: var(--soft); box-shadow: 0 1px var(--rule); }
+/* A hidden bold copy holds the width, so choosing one never moves the others. */
+fieldset label span::after { content: attr(data-t); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 500; }
+fieldset label:hover span { color: var(--ink); }
+fieldset input:checked + span { color: var(--ink); font-weight: 500; box-shadow: 0 2px var(--ink); }
+fieldset input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 5px; }
+output { margin-left: auto; }
+
+/* A project */
+.row { position: relative; padding: calc(var(--r) / 2) 0; }
+.row::before { content: ""; position: absolute; top: 0; left: var(--label); right: 0; height: 1px; background: var(--rule); }
+.head { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: baseline; column-gap: 32px; padding-left: var(--label); }
+h3 { grid-column: 1 / 4; text-wrap: pretty; }
+.team { grid-column: 1; }
+.links { grid-column: 2 / 5; }
+.name { font-weight: 500; }
+.stop { margin-left: -.01em; }
+.links { display: flex; justify-content: flex-end; gap: 24px; white-space: nowrap; color: var(--soft); }
+.links a:hover, .links button:hover { color: var(--ink); }
+.links a, .links button { padding: 10px 0; margin: -10px 0; }
+button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.links button { min-width: 44px; text-align: right; }
+.word { text-decoration: underline; text-decoration-color: var(--under); text-decoration-thickness: 1px; text-underline-offset: 5px; }
+
+.fold { display: grid; grid-template-rows: 1fr; }
+.fold > div { min-height: 0; overflow: hidden; }
+.line { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); padding-top: var(--r); }
+.did .line { padding-bottom: calc(var(--r) / 2); }
+.rest .line:first-child { padding-top: calc(var(--r) / 2); }
+.text > p { max-width: 68ch; text-wrap: pretty; }
+.rest > div > :last-child { padding-bottom: calc(var(--r) / 2); }
+pre { margin-top: calc(var(--r) / 2); overflow-x: auto; }
+code { font: inherit; }
+.pictures { display: flex; flex-wrap: wrap; gap: var(--r); }
+.pictures a { display: block; }
+.pictures img { display: block; height: calc(var(--r) * 7); width: auto; max-width: 100%; object-fit: contain; object-position: left top; }
+
+/* Closed folds, only once the script can open them again */
+[data-level="1"] .row:not([data-show]) .fold,
+[data-level="2"] .row:not([data-show]) .rest,
+[data-show="1"] .fold, [data-show="2"] .rest { grid-template-rows: 0fr; visibility: hidden; }
+.anim .fold { transition: grid-template-rows .2s ease-out, visibility .2s; }
+
+@media (max-width: 1000px) {
+  :root { --label: 120px; --big: 42px; --row: 19px; }
+  .head { column-gap: 24px; }
+  .team, .links { grid-column: 1 / -1; }
+  .links { flex-wrap: wrap; justify-content: flex-start; row-gap: calc(var(--r) * .75); }
+  .links button { margin-left: auto; }
+}
+
+/* Phones: the label sits above, the name and value share a line, the description goes under. */
+@media (max-width: 700px) {
+  :root { --r: 24px; --big: 35px; --row: 18px; --text: 16px; --label: 0px; }
+  .sheet { width: calc(100% - 48px); padding-top: var(--r); }
+  h1, .voice { line-height: 40px; }
+  .voice { padding-top: 20px; }
+  .group { display: block; margin-top: 36px; }
+  .group h2 { margin-bottom: calc(var(--r) / 2); }
+  .plain li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; }
+  .plain li + li { margin-top: calc(var(--r) / 2); }
+  .plain li > span:first-child { display: contents; }
+  .plain li .what { grid-row: 2; grid-column: 1 / -1; }
+  .plain .value { white-space: normal; }
+  .what { display: block; font-size: var(--text); letter-spacing: -.005em; }
+  h3 .what::first-letter, #now + .plain .what::first-letter { text-transform: uppercase; }
+  .stop { display: none; }
+  fieldset { flex-wrap: wrap; justify-content: space-between; row-gap: calc(var(--r) / 2); }
+  legend { order: -2; flex: 0 0 55%; margin: 0; }
+  output { order: -1; flex: 0 0 45%; text-align: right; }
+  fieldset label { margin: 0; white-space: nowrap; }
+  .head { padding: 0; }
+  h3 { grid-area: 1 / 1 / 2 / -1; }
+  h3 .name { display: block; padding-right: 64px; }
+  .head .value { grid-area: 1 / 4; }
+  .head { column-gap: 16px; }
+  .team { margin-top: 4px; }
+  footer a { display: block; }
+  .links { column-gap: 16px; margin-top: calc(var(--r) / 2); }
+  .line { display: block; }
+  .pictures { display: block; }
+  .pictures a + a { margin-top: var(--r); }
+  .pictures img { width: 100%; height: auto; aspect-ratio: 3 / 2; }
+}
+@media (pointer: coarse) and (min-width: 701px) { footer li { line-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .anim .fold { transition: none; } }
+@media print { .fold { grid-template-rows: 1fr !important; visibility: visible !important; } fieldset, .links button { display: none !important; } }

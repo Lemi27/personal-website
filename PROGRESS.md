@@ -13,6 +13,8 @@ The site is about Lemi. Swapping every project must not break the design.
 - Shortlist chosen from 47 sites seen live (kept in local notes)
 - Fonts, one image set per project, build with a swap-test mode
 
+- Round 2: `index` direction built and reviewed (model: benji.org)
+
 ## Next
 - Three new directions (first screen and projects only), swap test, side-by-side with the model sites
 - Stop for a choice
