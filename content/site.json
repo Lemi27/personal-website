@@ -72,7 +72,22 @@
       "open": [
         "Why you started it, in your own words",
         "Dates: see disagreements"
-      ]
+      ],
+      "images": [
+        {
+          "src": "assets/img/study-runner-gate.webp",
+          "alt": "Study Runner gameplay: a character runs toward a study gate with three answer doors"
+        },
+        {
+          "src": "assets/img/study-runner-question.webp",
+          "alt": "A flashcard question, 7 plus 5, with three answers"
+        }
+      ],
+      "kind": [
+        "software"
+      ],
+      "year": "2026",
+      "teamShort": "Solo"
     },
     {
       "id": "hall-of-fame",
@@ -122,7 +137,22 @@
         }
       ],
       "credit": "Data: Lahman Baseball Database, 2025 release, SABR, CC BY-SA 3.0.",
-      "check": "Pipeline re-run 2027-01-01: 2,110 players, 131 inducted, r = 0.718, p = 0.0036 and 0.1631 all reproduced. Model figures are from the team's final report."
+      "check": "Pipeline re-run 2027-01-01: 2,110 players, 131 inducted, r = 0.718, p = 0.0036 and 0.1631 all reproduced. Model figures are from the team's final report.",
+      "images": [
+        {
+          "src": "assets/img/hall-of-fame-milestones.webp",
+          "alt": "My scatter plot of career hits against home runs, with Hall of Famers marked"
+        },
+        {
+          "src": "assets/img/hall-of-fame-all-star.webp",
+          "alt": "My bar chart of induction rate by number of All-Star selections"
+        }
+      ],
+      "kind": [
+        "data"
+      ],
+      "year": "2026",
+      "teamShort": "Team of four, I did the analysis and charts"
     },
     {
       "id": "volunteerhub",
@@ -162,7 +192,22 @@
       "check": "Code read and run locally from the zip Lemi supplied. The zip has no commit history, so who wrote what rests on the profile.",
       "open": [
         "OK to show screenshots and name United Way?"
-      ]
+      ],
+      "images": [
+        {
+          "src": "assets/img/volunteerhub-completed.webp",
+          "alt": "The completed shifts list, one reviewed and one waiting for a review"
+        },
+        {
+          "src": "assets/img/volunteerhub-review.webp",
+          "alt": "The form for writing a review of a shift"
+        }
+      ],
+      "kind": [
+        "software"
+      ],
+      "year": "2026",
+      "teamShort": "Team, I built the activity and review backend"
     },
     {
       "id": "robot",
@@ -203,7 +248,13 @@
       "check": "Five commits by Lemi, 22 to 24 February 2022; file headers credit Lemi and a teammate. Later commits by others.",
       "open": [
         "Title and dates on the team: see disagreements"
-      ]
+      ],
+      "images": [],
+      "kind": [
+        "software"
+      ],
+      "year": "2022",
+      "teamShort": "Team, shared credit on the drive code"
     },
     {
       "id": "campus-connect",
@@ -227,7 +278,13 @@
           "href": "https://github.com/Lemi27/GDSC-Hacks-2025"
         }
       ],
-      "why_not_featured": "Weakest of the five as evidence: passwords are stored in plain text and there is no live version."
+      "why_not_featured": "Weakest of the five as evidence: passwords are stored in plain text and there is no live version.",
+      "images": [],
+      "kind": [
+        "software"
+      ],
+      "year": "2025",
+      "teamShort": "Team of two"
     }
   ],
   "experience": [

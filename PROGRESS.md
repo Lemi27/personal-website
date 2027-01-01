@@ -10,7 +10,9 @@ Work happens on `portfolio-build`. Nothing is merged or deployed.
 ## Main rule for round 2
 The site is about Lemi. Swapping every project must not break the design.
 
+- Shortlist chosen from 47 sites seen live (kept in local notes)
+- Fonts, one image set per project, build with a swap-test mode
+
 ## Next
-- Shortlist 6 strong developer sites, seen live on desktop and phone
 - Three new directions (first screen and projects only), swap test, side-by-side with the model sites
 - Stop for a choice
