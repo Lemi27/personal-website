@@ -13,8 +13,12 @@ The site is about Lemi. Swapping every project must not break the design.
 - Shortlist chosen from 47 sites seen live (kept in local notes)
 - Fonts, one image set per project, build with a swap-test mode
 
-- Round 2: `index` (model: benji.org) and `sentence` (model: hakim.se) built and reviewed
+- Round 2: three directions built, compared with their model sites, swap-tested with made-up projects (none left in the build) and checked
+  - `index` (model: benji.org), `nameplate` (model: cydstumpel.nl), `sentence` (model: hakim.se)
 
-## Next
-- Three new directions (first screen and projects only), swap test, side-by-side with the model sites
-- Stop for a choice
+## Waiting on Lemi
+- Choice of direction
+- Open questions in `content/site.json`
+
+## Next, after the choice
+- Phase 4: full site, real-phone check, link preview image, pull request
