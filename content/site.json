@@ -42,7 +42,7 @@
         { "label": "Read the code", "href": "https://github.com/Lemi27/study-runner" }
       ],
       "images": [
-        { "src": "study-runner-gate", "alt": "Study Runner: a character with a backpack runs toward a study gate with three doors marked A, B and C", "note": "A study gate, a few steps before the question." },
+        { "src": "study-runner-gate", "focus": "50% 0", "alt": "Study Runner: a character with a backpack runs toward a study gate with three doors marked A, B and C", "note": "A study gate, a few steps before the question." },
         { "src": "study-runner-question", "alt": "The question 7 plus 5 at a study gate, with the answers 12, 9 and 11", "note": "The gate asks a card from your deck. Each door is an answer." }
       ],
       "check": "Commits read 2027-01-01. August 2026: 41 commits, 4 with a Claude co-author line (6cc5089, c304e9e, ff00228, 9399c59). 31 December 2026: 47 commits and 1 January 2027: 21, all 68 with a Claude co-author line. Motive, testing and who decided what shipped are Lemi's own account."
@@ -128,7 +128,7 @@
       "stack": ["JavaScript", "Node.js", "Express", "MongoDB", "Bootstrap", "Gemini API"],
       "links": [{ "label": "Read the code", "href": "https://github.com/Lemi27/GDSC-Hacks-2025" }],
       "images": [
-        { "src": "campus-connect-profile", "focus": "bottom", "alt": "A Campus Connect profile page for a made-up student called Avery Example", "note": "A profile page, with a made-up student. The matching page needs an API key, so it isn't shown." },
+        { "src": "campus-connect-profile", "focus": "left bottom", "alt": "A Campus Connect profile page for a made-up student called Avery Example", "note": "A profile page, with a made-up student. The matching page needs an API key, so it isn't shown." },
         { "src": "campus-connect-edit", "alt": "Part of the edit form: neatness 8, noise level 3, budget 750 and a made-up student's interests", "note": "The part of the profile the matching compares, with made-up answers." }
       ],
       "check": "Commits read 2027-01-01. Lemi: login page, first server.js, view and edit profile pages, dropdowns (2406a1b), graduation year (1544d17), /api/profile (56da1a2), match page request and dotenv (8bde9dc). Teammate: sign-up, profile saving, first match.html (d097539), the whole Gemini route (87cdf06) and its final prompt (eda3cbc)."

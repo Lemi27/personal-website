@@ -53,8 +53,10 @@ button.word:focus-visible { outline-color: var(--pink); outline-offset: 5px; }
 .tile { position: relative; display: grid; grid-template-rows: auto 1fr; min-width: 0; background: var(--wall); }
 .tile:nth-child(even) { background: var(--wall-2); }
 .pic { aspect-ratio: 16 / 10; overflow: hidden; background: #fff; }
-.pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left var(--focus, top); }
-.pic.chart { aspect-ratio: auto; background: var(--chart); }
+.pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, left top); }
+[data-slot="lead"] .pic { aspect-ratio: 3 / 4; }
+[data-slot="lead"] h3 { font-size: 38px; line-height: 1.1; }
+.pic.chart, [data-slot="lead"] .pic.chart { aspect-ratio: auto; background: var(--chart); }
 .pic.chart img { object-fit: contain; }
 .say { padding: 20px var(--edge) 28px; }
 .say p + p { margin-top: 10px; }
@@ -90,6 +92,7 @@ dd { margin: 0; }
 /* Project pages */
 .project:focus, #main:focus { outline: none; }
 .lead { max-width: 30em; margin-top: 18px; font-size: 21px; line-height: 1.38; }
+.lead a { display: inline-block; padding: 8px 0; }
 .project .intro .links { margin-top: 10px; }
 figure { margin: 24px 0 0; background: var(--wall-2); }
 figure.chart { background: var(--chart); }

@@ -14,7 +14,7 @@ const place = (list) => list.map((p, i) => {
 
 const tile = (p, slot, i) => `
 <li class="tile${p.images?.length ? "" : " words"}" data-kind="${esc(p.kind.join(" "))}" data-at="${i}" data-slot="${slot}"${p.small ? " data-small" : ""}>
-  ${p.images?.[0] ? `<div class="pic${p.images[0].chart ? " chart" : ""}"${p.images[0].focus ? ` style="--focus:${esc(p.images[0].focus)}"` : ""}>${picture(p.images[0], { root: "", eager: i === 0, sizes: "(min-width: 1100px) 66vw, 100vw" })}</div>` : ""}
+  ${p.images?.[0] ? `<div class="pic${p.images[0].chart ? " chart" : ""}"${p.images[0].focus ? ` style="--focus:${esc(p.images[0].focus)}"` : ""}>${picture(p.images[0], { root: "", eager: i === 0, sizes: i === 0 ? "(min-width: 1100px) 66vw, (min-width: 640px) 100vw, 215vw" : "(min-width: 640px) 60vw, 100vw" })}</div>` : ""}
   <div class="say">
     <h3><a href="${esc(p.id)}/">${esc(p.name)}</a></h3>
     <p class="one">${esc(p.oneLine)}</p>
