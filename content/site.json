@@ -152,8 +152,8 @@
         { "label": "See the robot code", "href": "https://github.com/team4015/FRC-Robot-2022-Rapid-React" }
       ],
       "images": [
-        { "src": "robot", "small": [240, 320], "alt": "FRC Team 4015's robot on the competition field, with red bumpers showing the number 4015.", "note": "The 2022 robot at a competition.", "credit": "Photo: event photographer, see watermark" },
-        { "src": "robot-banner", "small": [401, 450], "alt": "A blue FIRST Robotics Competition banner that reads Winner, 2022 FIRST Ontario District Humber College Event, with a trophy and a plaque beside it", "note": "The winner's banner from the 2022 Humber College event." }
+        { "src": "robot", "small": [240, 320], "focus": "19% 100%", "alt": "FRC Team 4015's robot on the competition field, with red bumpers showing the number 4015.", "note": "The 2022 robot at a competition.", "credit": "Photo: event photographer, see watermark" },
+        { "src": "robot-banner", "small": [401, 450], "focus": "86% 50%", "alt": "A blue FIRST Robotics Competition banner that reads Winner, 2022 FIRST Ontario District Humber College Event, with a trophy and a plaque beside it", "note": "The winner's banner from the 2022 Humber College event." }
       ],
       "award": { "title": "Winner, 2022 Humber College event", "text": "In March 2022 the team won the Humber College district event, as part of a three-team alliance." }
     }
