@@ -163,7 +163,6 @@ export default function page({ site, careers }) {
     <p class="meta">${esc(bot.team)} ${esc(bot.formalName)}.</p>
   </div>
 </section>
-</main>
 
 <section class="rest" id="experience">
   <div>
@@ -180,6 +179,7 @@ export default function page({ site, careers }) {
     <p>Also: <a href="${cc.links[0].href}">${cc.name}</a>, roommate matching with the Gemini API, a two-person hackathon project from ${cc.when}.</p>
   </div>
 </section>
+</main>
 <footer>
   <p>I’m looking for a software or data internship for summer 2027.</p>
   <p class="links"><a href="${person.links.linkedin}">Message me on LinkedIn</a><a href="${person.links.github}">See my GitHub</a></p>
