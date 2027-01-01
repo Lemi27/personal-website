@@ -10,11 +10,6 @@ const { values } = parseArgs({ options: { content: { type: "string" }, out: { ty
 const out = values.out ?? "dist";
 const site = JSON.parse(await readFile(values.content ?? "content/site.json", "utf8"));
 
-// Notes for Lemi stay out of anything that gets published.
-delete site._about;
-delete site.person.open;
-for (const p of site.projects) { delete p.check; delete p.open; }
-
 // The resume link exists only when the file does.
 const resume = "assets/lemi-miyu-resume.pdf";
 site.person.resume = existsSync(resume) ? resume : null;
