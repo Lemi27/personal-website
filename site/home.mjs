@@ -12,16 +12,26 @@ const place = (list) => list.map((p, i) => {
   return (i % 4 === 1 || i % 4 === 0) ? "wide" : "narrow";
 });
 
+const focus = (img) => img.focus ? ` style="--focus:${esc(img.focus)}"` : "";
+
+// A project with only small photos shows its first two side by side, filling the picture area.
+const top = (p, i) => {
+  const img = p.images?.[0];
+  if (!img) return "";
+  if (img.small) return `<div class="pic duo">${p.images.slice(0, 2).map((m) => `<img src="assets/img/${m.src}.webp" width="${m.small[0]}" height="${m.small[1]}" alt="${esc(m.alt)}" loading="lazy"${focus(m)}>`).join("")}</div>`;
+  return `<div class="pic${img.chart ? " chart" : ""}"${focus(img)}>${picture(img, { root: "", eager: i === 0, sizes: i === 0 ? "(min-width: 1100px) 66vw, (min-width: 640px) 100vw, 215vw" : "(min-width: 640px) 60vw, 100vw" })}</div>`;
+};
+
 const tile = (p, slot, i) => `
-<li class="tile${p.images?.[0] && !p.images[0].small ? "" : " words"}" data-kind="${esc(p.kind.join(" "))}" data-at="${i}" data-slot="${slot}"${p.small ? " data-small" : ""}>
-  ${p.images?.[0] && !p.images[0].small ? `<div class="pic${p.images[0].chart ? " chart" : ""}"${p.images[0].focus ? ` style="--focus:${esc(p.images[0].focus)}"` : ""}>${picture(p.images[0], { root: "", eager: i === 0, sizes: i === 0 ? "(min-width: 1100px) 66vw, (min-width: 640px) 100vw, 215vw" : "(min-width: 640px) 60vw, 100vw" })}</div>` : ""}
-  ${p.images?.[0]?.small ? `<div class="say with-snap">${picture(p.images[0], { root: "" })}<div>` : `<div class="say">`}
+<li class="tile${p.images?.[0] ? "" : " words"}" data-kind="${esc(p.kind.join(" "))}" data-at="${i}" data-slot="${slot}"${p.small ? " data-small" : ""}>
+  ${top(p, i)}
+  <div class="say">
     <h3><a href="${esc(p.id)}/">${esc(p.name)}</a></h3>
     <p class="one">${esc(p.oneLine)}</p>
     ${p.summary ? `<p>${esc(p.summary)}</p>` : ""}
     <p class="who">${esc(p.teamShort)}, ${esc(p.year)}</p>
     ${i === 0 && p.links?.length ? `<p class="links">${links({ ...p, links: p.links.slice(0, 1) })}</p>` : ""}
-  ${p.images?.[0]?.small ? "</div>" : ""}</div>
+  </div>
 </li>`;
 
 export default (site) => {
