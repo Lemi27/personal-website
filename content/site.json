@@ -1,336 +1,191 @@
 {
-  "_about": "The one content file the site reads from. 'check' says where each claim was verified. 'open' lists what Lemi still has to confirm. Neither is ever shown on the site.",
+  "_about": "The one content file the site reads from. 'check' says where each claim was verified. 'open' lists what Lemi still has to confirm. Neither is ever shown on the site. Add the resume by putting the PDF at assets/lemi-miyu-resume.pdf: the links appear on the next build.",
   "person": {
     "name": "Lemi Miyu",
-    "line": "I build software and dig through data. I'm a Software Engineering student at the University of Guelph, and I'm looking for a software or data internship for summer 2027.",
+    "line": "I build software and dig through data. I study Software Engineering at the University of Guelph, and I'm looking for a software or data internship for summer 2027.",
     "school": "University of Guelph",
-    "degree": "Bachelor of Computing in Software Engineering, with an emphasis in Artificial Intelligence",
     "graduates": "May 2028",
-    "email": null,
-    "resume": null,
+    "email": "lemimiyu0@gmail.com",
     "links": {
       "github": "https://github.com/Lemi27",
       "linkedin": "https://www.linkedin.com/in/lemi-miyu"
     },
-    "interests": "Away from the keyboard I follow soccer and hockey, and I like the analytics side of both.",
-    "open": [
-      "Which email to show",
-      "Resume PDF without phone number"
-    ]
+    "about": [
+      "I study Software Engineering at the University of Guelph, with an emphasis in Artificial Intelligence, and I graduate in May 2028.",
+      "I also teach robotics and coding classes, and before that I spent three seasons programming with FRC Team 4015.",
+      "Away from the keyboard I follow soccer and hockey, and I like the analytics side of both."
+    ],
+    "open": ["Resume PDF without phone number"]
   },
   "projects": [
     {
       "id": "study-runner",
-      "featured": true,
       "name": "Study Runner",
+      "kind": ["software"],
       "oneLine": "A 3D running game that makes you answer your own flashcards.",
-      "team": "Solo project",
-      "when": "2026",
-      "problem": "Flashcards only work if you keep coming back to them. Study Runner turns each review session into a run you want to finish.",
-      "did": "I designed and built all of it: the game, the React front end, the Express API, the PostgreSQL schema, the accounts and the deployment. I used Claude Code as a coding assistant.",
-      "how": "You run down three lanes and dodge desk clutter until you reach a study gate. The gate asks a question from your deck, and each door is an answer. A miss costs one of three lives and the card comes back a few questions later.",
+      "summary": "I built the first version in August and then never opened it, because it didn't motivate me. So I had it rebuilt in 3D.",
+      "teamShort": "Solo, rebuilt with Claude Code",
+      "year": "2026",
+      "team": "Solo project. Claude Code wrote most of the code in the 3D rebuild.",
+      "when": "First version August 2026, rebuilt at the end of December",
+      "problem": ["I wanted studying to be as engaging as the apps it competes with, like social media and games.", "I built a version that worked, and then I never opened it. It didn't motivate me either."],
+      "did": ["I built and deployed the first version (MVP) in August 2026: the API, login, database and a 2D game. Claude helped with 4 of its 41 commits, including the database setup.", "At the end of December I used Claude Code to rebuild it in 3D. I set the goals and rules, tested it and decided what shipped; it wrote most of that code."],
+      "how": ["You run down three lanes and dodge desk clutter until you reach a study gate. The gate asks a question from your deck, and each door is an answer. A miss costs one of three lives, and the card comes back a few questions later.", "The rules of the game run separately from the graphics, in fixed steps with seeded randomness. That lets a test bot play 400 generated runs with no screen and check that each one can be finished."],
       "decision": {
-        "title": "The rules of the game never touch the graphics",
-        "body": "The game rules are plain TypeScript that runs in fixed steps of 1/120 of a second with seeded randomness, and the 3D view only draws the result. So a test bot can play 400 generated runs with no screen and check that each one can be finished. The cost is a second layer that has to mirror the game's state."
+        "title": "I rebuilt something that already worked",
+        "body": "The August version was live and did what I'd planned. But I wasn't using it, so it wasn't doing its job. I kept the idea of flashcards behind gates and had the rest rebuilt around coming back: a 3D world, daily runs, streaks, and coins that unlock characters."
       },
-      "result": "It's live. The demo needs no account: each visitor gets a private guest copy with 50 sample cards, deleted after seven days.",
-      "facts": [
-        {
-          "value": "400",
-          "label": "full runs played by the test bot"
-        },
-        {
-          "value": "10",
-          "label": "database tables"
-        },
-        {
-          "value": "0",
-          "label": "accounts needed to try it"
-        }
-      ],
-      "stack": [
-        "TypeScript",
-        "React",
-        "three.js",
-        "Node.js",
-        "Express",
-        "PostgreSQL",
-        "Prisma",
-        "Playwright"
-      ],
+      "result": ["It's live, and you can play it without an account. Each visitor to the demo gets a private guest copy with 50 sample cards, deleted after seven days."],
+      "stack": ["TypeScript", "React", "three.js", "Node.js", "Express", "PostgreSQL", "Prisma", "Playwright"],
       "links": [
-        {
-          "label": "Play the demo",
-          "href": "https://studyrunner-lemi27.vercel.app/demo"
-        },
-        {
-          "label": "Read the code",
-          "href": "https://github.com/Lemi27/study-runner"
-        }
-      ],
-      "check": "Repo read in full 2027-01-01; demo opened and played the same day. 73 of 112 commits carry a Claude co-author line, hence the Claude Code sentence.",
-      "open": [
-        "Why you started it, in your own words",
-        "Dates: see disagreements"
+        { "label": "Play the demo", "href": "https://studyrunner-lemi27.vercel.app/demo" },
+        { "label": "Read the code", "href": "https://github.com/Lemi27/study-runner" }
       ],
       "images": [
-        {
-          "src": "assets/img/study-runner-gate.webp",
-          "alt": "Study Runner gameplay: a character runs toward a study gate with three answer doors"
-        },
-        {
-          "src": "assets/img/study-runner-question.webp",
-          "alt": "A flashcard question, 7 plus 5, with three answers"
-        }
+        { "src": "study-runner-gate", "alt": "Study Runner: a character with a backpack runs toward a study gate with three doors marked A, B and C", "note": "A study gate, a few steps before the question." },
+        { "src": "study-runner-question", "alt": "The question 7 plus 5 at a study gate, with the answers 12, 9 and 11", "note": "The gate asks a card from your deck. Each door is an answer." }
       ],
-      "kind": [
-        "software"
-      ],
-      "year": "2026",
-      "teamShort": "Solo"
+      "check": "Commits read 2027-01-01. August 2026: 41 commits, 4 with a Claude co-author line (6cc5089, c304e9e, ff00228, 9399c59). 31 December 2026: 47 commits and 1 January 2027: 21, all 68 with a Claude co-author line. Motive, testing and who decided what shipped are Lemi's own account."
     },
     {
       "id": "hall-of-fame",
-      "featured": true,
       "name": "Who gets into the Hall of Fame?",
-      "formalName": "Baseball Hall of Fame Prediction",
+      "kind": ["data"],
       "oneLine": "What 2,110 baseball careers say about who gets voted in.",
+      "summary": "I did the exploratory analysis and charts for a team of four. All-Star selections turned out to work almost like a threshold.",
+      "teamShort": "Team of four, I did the analysis and charts",
+      "year": "2026",
       "team": "Four-person course project. I did the exploratory analysis and charts. Teammates built the data pipeline, the models and the evaluation.",
       "when": "Fall 2026",
-      "problem": "Voters decide who enters the Baseball Hall of Fame. We asked how much of that decision you can see in a player's statistics, and how much in the honours they collected along the way.",
-      "did": "I explored the 2,110 eligible careers and made 11 charts covering class imbalance, milestones, honours, position, era and voting route, then wrote up what each one meant for the models.",
-      "how": "All-Star selections work almost like a threshold. Below three, almost nobody gets in. From seven up, most do.",
+      "problem": ["Voters decide who enters the Baseball Hall of Fame. We asked how much of that decision you can see in a player's statistics, and how much in the honours they collected along the way."],
+      "did": ["I explored the 2,110 eligible careers and made 11 charts covering class imbalance, milestones, honours, position, era and voting route. Then I wrote up what each one meant for the models."],
+      "howTitle": "What I found",
+      "how": ["All-Star selections work almost like a threshold. Below three, almost nobody gets in. From seven up, most do."],
       "decision": {
         "title": "I didn't trust my own significant result",
         "body": "A chi-square test said a player's position mattered (p = 0.004). More than half of that came from one cell: 4 of just 14 designated hitters were inducted. I ran it again without them and the effect was gone (p = 0.16)."
       },
-      "result": "All-Star selections had the strongest link to induction among hitters (r = 0.72), and later turned out to be the largest coefficient in the team's final model. That model, built by a teammate, found 32 of the 33 inductees in the test set, with 10 false positives.",
-      "facts": [
-        {
-          "value": "2,110",
-          "label": "careers explored"
-        },
-        {
-          "value": "11",
-          "label": "charts"
-        },
-        {
-          "value": "0.72",
-          "label": "correlation between All-Star selections and induction, hitters"
-        }
-      ],
-      "stack": [
-        "Python",
-        "pandas",
-        "Matplotlib",
-        "SciPy",
-        "Jupyter"
-      ],
+      "result": ["All-Star selections had the strongest link to induction among hitters (r = 0.72), and later turned out to be the largest coefficient in the team's final model.", "That model, built by a teammate, found 32 of the 33 inductees in the test set, with 10 false positives."],
+      "stack": ["Python", "pandas", "Matplotlib", "SciPy", "Jupyter"],
       "links": [
-        {
-          "label": "Read my notebook",
-          "href": "https://github.com/Doomsbay/cis4020-hof/blob/main/notebooks/03_eda_visualizations.ipynb"
-        },
-        {
-          "label": "See the repo",
-          "href": "https://github.com/Doomsbay/cis4020-hof"
-        }
+        { "label": "Read my notebook", "href": "https://github.com/Doomsbay/cis4020-hof/blob/main/notebooks/03_eda_visualizations.ipynb" },
+        { "label": "See the repo", "href": "https://github.com/Doomsbay/cis4020-hof" }
       ],
-      "credit": "Data: Lahman Baseball Database, 2025 release, SABR, CC BY-SA 3.0.",
-      "check": "Pipeline re-run 2027-01-01: 2,110 players, 131 inducted, r = 0.718, p = 0.0036 and 0.1631 all reproduced. Model figures are from the team's final report.",
+      "credit": "Data: Lahman Baseball Database, 2025 release, SABR, CC BY-SA 3.0. The charts are from my notebook, redrawn in this site's colours with the same values.",
       "images": [
-        {
-          "src": "assets/img/hall-of-fame-milestones.webp",
-          "alt": "My scatter plot of career hits against home runs, with Hall of Famers marked"
-        },
-        {
-          "src": "assets/img/hall-of-fame-all-star.webp",
-          "alt": "My bar chart of induction rate by number of All-Star selections"
-        }
+        { "src": "hall-of-fame-milestones", "chart": true, "alt": "My scatter plot of career hits against home runs for 1,270 hitters. Hall of Famers sit mostly to the upper right. Six players passed 3,000 hits or 500 home runs and are not in: Barry Bonds, Sammy Sosa, Mark McGwire, Rafael Palmeiro, Gary Sheffield and Pete Rose", "note": "Hits against home runs. The named players passed a milestone and still aren't in." },
+        { "src": "hall-of-fame-all-star", "chart": true, "alt": "My bar chart of the share of players inducted by number of All-Star selections: near zero up to 4, 19 percent at 5, 29 percent at 6, 56 percent at 7, and between 57 and 94 percent from 8 up", "note": "Share inducted by All-Star selections. n is the number of players in each bar." }
       ],
-      "kind": [
-        "data"
-      ],
-      "year": "2026",
-      "teamShort": "Team of four, I did the analysis and charts"
+      "check": "Pipeline re-run 2027-01-01: 2,110 players, 131 inducted, r = 0.718, p = 0.0036 and 0.1631 all reproduced. Charts: every plotted value equal to the notebook's own code, and read back from the PNGs in the repo. Model figures are from the team's final report."
     },
     {
       "id": "volunteerhub",
-      "featured": true,
       "name": "VolunteerHub",
-      "oneLine": "A volunteer-matching web app made with United Way in Guelph.",
+      "kind": ["software"],
+      "oneLine": "A volunteer-matching web app, built for United Way in Guelph as a course project.",
+      "summary": "I built the backend that lets volunteers track shifts, cancel them and review them afterwards.",
+      "teamShort": "Team, I built the activity and review backend",
+      "year": "2026",
       "team": "Team course project. I built the backend for volunteer activity and reviews.",
-      "when": "Fall 2026",
-      "problem": "Volunteers need one place to find a shift, keep track of it and say how it went.",
-      "did": "I built the Express and SQLite backend behind the volunteer's side after sign-up: seeing registrations, cancelling them, and reviewing a completed shift.",
-      "how": "We showed the client three demos and went from paper prototypes to Figma wireframes to a working app, with input from more than nine community organizations.",
+      "when": "October to December 2026",
+      "problem": ["Volunteers need one place to find a shift, keep track of it and say how it went."],
+      "did": ["I built the Express and SQLite backend for what happens after a volunteer signs up: seeing registrations, cancelling them, and reviewing a completed shift."],
+      "howTitle": "How we got there",
+      "how": ["We went from paper prototypes to Figma wireframes to a working app, with three client demos and input from more than nine community organizations."],
       "decision": {
         "title": "One review per completed shift, enforced twice",
         "body": "Before the form opens, and again when it's submitted, the server checks that this volunteer completed this shift and hasn't reviewed it. Under that, the database has a uniqueness rule on volunteer and shift, so even two submissions at once can't both be saved."
       },
-      "result": "A working app, reached over three client demos. The code is on the university's private GitLab, so there's no public link.",
-      "facts": [
-        {
-          "value": "9+",
-          "label": "community organizations gave input"
-        },
-        {
-          "value": "3",
-          "label": "client demos"
-        }
-      ],
-      "stack": [
-        "Node.js",
-        "Express",
-        "SQLite",
-        "EJS",
-        "Passport.js",
-        "Tailwind CSS",
-        "Figma"
-      ],
+      "result": ["A working app, reached over three client demos. The code is on the university's private GitLab, so there's no public link."],
+      "stack": ["Node.js", "Express", "SQLite", "EJS", "Passport.js", "Tailwind CSS", "Figma"],
       "links": [],
-      "check": "Code read and run locally from the zip Lemi supplied. The zip has no commit history, so who wrote what rests on the profile.",
-      "open": [
-        "OK to show screenshots and name United Way?"
-      ],
+      "credit": "This was coursework. It isn't an official United Way product.",
       "images": [
-        {
-          "src": "assets/img/volunteerhub-completed.webp",
-          "alt": "The completed shifts list, one reviewed and one waiting for a review"
-        },
-        {
-          "src": "assets/img/volunteerhub-review.webp",
-          "alt": "The form for writing a review of a shift"
-        }
+        { "src": "volunteerhub-completed", "alt": "The completed shifts list: one shift already reviewed and one with a Write Review button", "note": "Completed shifts. All names and shifts are made-up sample data." },
+        { "src": "volunteerhub-review", "alt": "The form for reviewing a shift, with five stars and a text box", "note": "The review form, with made-up sample data." }
       ],
-      "kind": [
-        "software"
+      "check": "Code read and run locally from the zip Lemi supplied. The zip has no commit history, and the clone needs Lemi's login, so who wrote what rests on the profile. Nine organizations and three demos are from the profile.",
+      "open": ["Lemi's part against the commit history"]
+    },
+    {
+      "id": "campus-connect",
+      "name": "Campus Connect",
+      "kind": ["software"],
+      "oneLine": "Matches students with compatible roommates.",
+      "summary": "Two of us built it in a weekend. I did most of the front end and connected it to the Gemini matching.",
+      "teamShort": "Team of two, I did most of the front end",
+      "year": "2025",
+      "team": "Two people, one weekend, at GDSC Hacks 2025. My teammate did most of the database work.",
+      "when": "May 2025",
+      "problem": ["The people you live with affect your studies and your well-being. We wanted to help students find roommates who fit them, not just a room."],
+      "did": ["I built the login page, the profile pages and the links between them, plus the server route that loads your profile.", "We shared the Gemini matching. My teammate wrote the server route and the prompt. I connected the match page to it and added the setup for the API key."],
+      "how": ["You sign up, fill in a profile with things like neatness, noise and budget, and open the match page. The server sends your profile and the others to Gemini and asks for the closest matches, with a reason for each."],
+      "decision": {
+        "title": "Scales instead of blank boxes",
+        "body": "Neatness and noise started as free-text boxes. I changed them to a choice from 1 to 10, so every profile answers those questions in the same form. I also changed a date box that was easy to misread, so it asks for graduation year."
+      },
+      "result": ["By the end of the weekend you could sign up, fill in a profile and ask for matches. It's a hackathon prototype: there's no live version, and it stores passwords as plain text, which would have to change before anyone used it."],
+      "stack": ["JavaScript", "Node.js", "Express", "MongoDB", "Bootstrap", "Gemini API"],
+      "links": [{ "label": "Read the code", "href": "https://github.com/Lemi27/GDSC-Hacks-2025" }],
+      "images": [
+        { "src": "campus-connect-profile", "focus": "bottom", "alt": "A Campus Connect profile page for a made-up student called Avery Example", "note": "A profile page, with a made-up student. The matching page needs an API key, so it isn't shown." },
+        { "src": "campus-connect-edit", "alt": "Part of the edit form: neatness 8, noise level 3, budget 750 and a made-up student's interests", "note": "The part of the profile the matching compares, with made-up answers." }
       ],
-      "year": "2026",
-      "teamShort": "Team, I built the activity and review backend"
+      "check": "Commits read 2027-01-01. Lemi: login page, first server.js, view and edit profile pages, dropdowns (2406a1b), graduation year (1544d17), /api/profile (56da1a2), match page request and dotenv (8bde9dc). Teammate: sign-up, profile saving, first match.html (d097539), the whole Gemini route (87cdf06) and its final prompt (eda3cbc)."
     },
     {
       "id": "robot",
-      "featured": true,
       "name": "Driving a competition robot",
-      "formalName": "FRC Team 4015, Rapid React (2022)",
-      "oneLine": "The first drive code for my robotics team's 2022 robot.",
-      "team": "Team project. A teammate and I share the credit on the drive code, and others extended it later.",
-      "when": "2022",
-      "problem": "A driver pushes one joystick. The robot has a left motor and a right motor, and no steering wheel. Something has to turn one into the other, many times a second.",
-      "did": "With a teammate I wrote the first version of the drivetrain code and the command that feeds it the joystick, in Java with WPILib.",
-      "how": "Add the turn to one side and subtract it from the other. Push forward and both wheels agree. Push sideways and they fight, so the robot spins.",
+      "kind": ["software"],
+      "small": true,
+      "oneLine": "The first drive code for FRC Team 4015's 2022 robot, in Java.",
+      "teamShort": "Team, shared credit on the drive code",
+      "year": "2022",
+      "team": "FRC Team 4015. A teammate and I share the credit on the first drive code, and others extended it later.",
+      "when": "February 2022",
+      "problem": ["A driver pushes one joystick. The robot has a left motor and a right motor, and no steering wheel. Something has to turn one into the other, many times a second."],
+      "did": ["With a teammate I wrote the first version of the drivetrain code and the command that feeds it the joystick, in Java with WPILib."],
+      "how": ["Add the turn to one side and subtract it from the other. Push forward and both wheels agree. Push sideways and they fight, so the robot spins."],
+      "code": ["rightMotor.set(speed + turn);", "leftMotor.set(speed - turn);"],
       "decision": {
         "title": "Two lines of arithmetic steer the whole robot",
         "body": "The drivetrain only knows throttle and turn. It doesn't know about the joystick, so the same method could take its numbers from a driver or from an autonomous routine."
       },
-      "code": [
-        "rightMotor.set(speed + turn);",
-        "leftMotor.set(speed - turn);"
-      ],
-      "result": "The team kept building on that class through the 2022 season, adding gyro correction and encoders.",
-      "facts": [],
-      "stack": [
-        "Java",
-        "WPILib",
-        "Git"
-      ],
+      "result": ["The team kept building on that class through the 2022 season, adding gyro correction and encoders."],
+      "stack": ["Java", "WPILib", "Git"],
       "links": [
-        {
-          "label": "See the commit",
-          "href": "https://github.com/team4015/FRC-Robot-2022-Rapid-React/commit/01a0786"
-        },
-        {
-          "label": "See the robot code",
-          "href": "https://github.com/team4015/FRC-Robot-2022-Rapid-React"
-        }
+        { "label": "See the commit", "href": "https://github.com/team4015/FRC-Robot-2022-Rapid-React/commit/01a0786" },
+        { "label": "See the robot code", "href": "https://github.com/team4015/FRC-Robot-2022-Rapid-React" }
       ],
+      "images": [],
       "check": "Five commits by Lemi, 22 to 24 February 2022; file headers credit Lemi and a teammate. Later commits by others.",
-      "open": [
-        "Title and dates on the team: see disagreements"
-      ],
-      "images": [],
-      "kind": [
-        "software"
-      ],
-      "year": "2022",
-      "teamShort": "Team, shared credit on the drive code"
-    },
-    {
-      "id": "campus-connect",
-      "featured": false,
-      "name": "Campus Connect",
-      "oneLine": "Roommate matching with the Gemini API, built in a weekend by two people.",
-      "team": "Two-person hackathon project (GDSC Hacks 2025)",
-      "when": "May 2025",
-      "did": "I built the profile pages and page flow, and worked with my teammate on the Gemini matching.",
-      "stack": [
-        "JavaScript",
-        "Node.js",
-        "Express",
-        "MongoDB",
-        "Bootstrap",
-        "Gemini API"
-      ],
-      "links": [
-        {
-          "label": "Read the code",
-          "href": "https://github.com/Lemi27/GDSC-Hacks-2025"
-        }
-      ],
-      "why_not_featured": "Weakest of the five as evidence: passwords are stored in plain text and there is no live version.",
-      "images": [],
-      "kind": [
-        "software"
-      ],
-      "year": "2025",
-      "teamShort": "Team of two"
+      "open": ["A photo of the robot, if Lemi has one"]
     }
   ],
   "experience": [
     {
       "role": "Robotics Tutor",
-      "org": "Learnobotics",
-      "place": "Mississauga, ON",
+      "org": "Learnobotics, Mississauga",
       "when": "October 2026 to now",
       "what": "I teach robotics, coding and technology classes, and help students build, program and debug hands-on projects."
     },
     {
       "role": "STEM Instructor",
-      "org": "Exceed Robotics",
-      "place": "Mississauga, ON",
+      "org": "Exceed Robotics, Mississauga",
       "when": "July to October 2025",
       "what": "I taught robotics in C and VEXcode, and Python with Pygame, to classes of one to six students. Every student finished their final project."
+    },
+    {
+      "role": "Programming, FRC Team 4015",
+      "org": "FIRST Robotics Competition, 20 team members",
+      "when": "January 2022 to April 2024",
+      "what": "I joined as a Programming Subteam Member in 2022, became Assistant Lead in 2023 and Lead in 2024."
     }
   ],
-  "skills": {
-    "languages": [
-      "Python",
-      "TypeScript",
-      "JavaScript",
-      "Java",
-      "C",
-      "SQL"
-    ],
-    "web": [
-      "React",
-      "Node.js",
-      "Express",
-      "PostgreSQL",
-      "SQLite",
-      "MongoDB",
-      "Prisma"
-    ],
-    "data": [
-      "pandas",
-      "NumPy",
-      "Matplotlib"
-    ],
-    "tools": [
-      "Git",
-      "Docker",
-      "Linux",
-      "Figma"
-    ]
-  }
+  "skills": [
+    { "name": "Languages", "items": ["Python", "TypeScript", "JavaScript", "Java", "C", "SQL"] },
+    { "name": "Web", "items": ["React", "Node.js", "Express", "PostgreSQL", "SQLite", "MongoDB", "Prisma"] },
+    { "name": "Data", "items": ["pandas", "NumPy", "Matplotlib"] },
+    { "name": "Tools", "items": ["Git", "Docker", "Linux", "Figma"] }
+  ]
 }

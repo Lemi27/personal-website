@@ -1,30 +1,36 @@
-// Builds each homepage direction to dist/<name>/. No dependencies.
-// node build.mjs [name] [--content file.json] [--out dir] [--images dir]
-// A direction is directions/<name>/page.mjs, exporting default (site) => html.
+// Builds the site to dist/. No dependencies: node build.mjs [--content file.json] [--out dir]
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { parseArgs } from "node:util";
+import home from "./site/home.mjs";
+import project from "./site/project.mjs";
+import missing from "./site/missing.mjs";
 
-const { values, positionals } = parseArgs({
-  allowPositionals: true,
-  options: { content: { type: "string" }, out: { type: "string" }, images: { type: "string" } },
-});
+const { values } = parseArgs({ options: { content: { type: "string" }, out: { type: "string" } } });
+const out = values.out ?? "dist";
 const site = JSON.parse(await readFile(values.content ?? "content/site.json", "utf8"));
+
 // Notes for Lemi stay out of anything that gets published.
 delete site._about;
 delete site.person.open;
-for (const p of site.projects) { delete p.check; delete p.open; delete p.why_not_featured; }
+for (const p of site.projects) { delete p.check; delete p.open; }
 
-for (const name of await readdir("directions")) {
-  if (positionals[0] && name !== positionals[0]) continue;
-  if (!existsSync(`directions/${name}/page.mjs`)) continue;
-  const out = `${values.out ?? "dist"}/${name}`;
-  await rm(out, { recursive: true, force: true });
-  await mkdir(out, { recursive: true });
-  const { default: render } = await import(`./directions/${name}/page.mjs`);
-  await writeFile(`${out}/index.html`, render(site));
-  if (existsSync(`directions/${name}/static`)) await cp(`directions/${name}/static`, out, { recursive: true });
-  await cp("assets", `${out}/assets`, { recursive: true });
-  if (values.images) await cp(values.images, `${out}/assets/img`, { recursive: true });
-  console.log("built", out);
+// The resume link exists only when the file does.
+const resume = "assets/lemi-miyu-resume.pdf";
+site.person.resume = existsSync(resume) ? resume : null;
+
+// Link previews need full addresses. Vercel provides the production domain at build time.
+const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+site.origin = process.env.SITE_URL ?? (domain ? `https://${domain}` : "");
+
+await mkdir(out, { recursive: true });
+for (const name of await readdir(out)) await rm(`${out}/${name}`, { recursive: true, force: true });
+await cp("assets", `${out}/assets`, { recursive: true });
+await cp("site/static", out, { recursive: true });
+await writeFile(`${out}/index.html`, home(site));
+await writeFile(`${out}/404.html`, missing(site));
+for (const p of site.projects) {
+  await mkdir(`${out}/${p.id}`, { recursive: true });
+  await writeFile(`${out}/${p.id}/index.html`, project(site, p));
 }
+console.log(`built ${out}: home, ${site.projects.length} projects, 404`);
