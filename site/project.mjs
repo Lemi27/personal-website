@@ -1,17 +1,19 @@
-import { esc, links, page, paragraphs, picture } from "./parts.mjs";
+import { esc, grow, links, page, paragraphs, picture } from "./parts.mjs";
 
-const own = (img) => `
-  <figure>${picture(img, { root: "../" })}<figcaption>${esc(img.note)}${img.credit ? `<small>${esc(img.credit)}</small>` : ""}</figcaption></figure>`;
+const frame = (pic, name) => name ? `<div class="grow" style="${name}">${pic}</div>` : pic;
+
+const own = (p) => (img, i) => `
+  <figure>${frame(picture(img, { root: "../" }), grow(p, i))}<figcaption>${esc(img.note)}${img.credit ? `<small>${esc(img.credit)}</small>` : ""}</figcaption></figure>`;
 
 // Two small originals share one row with the award text.
 const pair = (p) => `
-<section class="pair">${p.images.map(own).join("")}
+<section class="pair">${p.images.map(own(p)).join("")}
   <div class="won"><h2>${esc(p.award.title)}</h2><p>${esc(p.award.text)}</p></div>
 </section>`;
 
-const figure = (img, eager) => `
+const figure = (img, name) => `
 <figure class="${img.chart ? "chart" : "shot"}">
-  ${picture(img, { root: "../", eager, sizes: "(min-width: 1100px) 1100px, 100vw" })}
+  ${frame(picture(img, { root: "../", eager: !!name, sizes: "(min-width: 1100px) 75vw, 100vw" }), name)}
   <figcaption>${esc(img.note)}</figcaption>
 </figure>`;
 
@@ -37,7 +39,7 @@ export default (site, p) => {
   <p class="lead">${esc(p.oneLine)}</p>
   ${p.links?.length ? `<p class="links">${links(p)}</p>` : ""}
 </div>
-${p.award ? pair(p) : first ? figure(first, true) : ""}
+${p.award ? pair(p) : first ? figure(first, grow(p)) : ""}
 <dl class="facts">
   <div><dt>Who</dt><dd>${esc(p.team)}</dd></div>
   <div><dt>When</dt><dd>${esc(p.when)}</dd></div>
