@@ -77,7 +77,7 @@ ${site.origin ? `<meta property="og:url" content="${site.origin}/${path}">\n<lin
 ${body}
 <footer id="contact">
   <h2 class="big"><span class="line"><span>Looking for an intern</span></span><span class="line"><span>for summer 2027?</span></span></h2>
-  <p class="reach">Write to me at ${contact(me, root)}</p>
+  <p class="reach">Contact me at ${contact(me, root)}</p>
   <p>I’m also on ${elsewhere(me).replace("</a> <a", "</a> and <a")}.</p>
 </footer>
 ${script ? `<script src="${root}${script}"></script>\n` : ""}</body>

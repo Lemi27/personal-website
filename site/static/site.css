@@ -146,6 +146,7 @@ footer a { display: inline-block; padding: 10px 0; }
 .reach { font-size: 20px; }
 .reach a { font-weight: 650; }
 .reach a + a { margin-left: 20px; }
+@media (max-width: 639px) { .reach { font-size: 18px; } .reach a + a { display: block; width: fit-content; margin-left: 0; } }
 
 @media (max-width: 359px) { :root { --big: 8.3vw; } header nav { gap: 2px 14px; } .tile.words h3 { font-size: 19px; } }
 @media (min-width: 640px) {
