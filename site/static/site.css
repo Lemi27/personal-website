@@ -3,20 +3,21 @@
 @font-face { font-family: Schibsted; src: url(assets/fonts/schibsted-var.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
 
 :root {
-  --plum: #4a1030; --wall: #6a1f48; --wall-2: #58183c; --berry: #a61e54; --berry-2: #8c1848; --pink: #ffdde6; --amber: #ffb23e; --amber-2: #ffc266;
-  --chart: #3a0b25;
+  --navy: #0b1f3f; --wall: #16356a; --wall-2: #102a56; --blue: #1a4fae; --text: #eef4ff; --amber: #ffb23e; --amber-2: #ffc266;
+  --chart: #0a1a35;
+  --ease: cubic-bezier(.2, .8, .2, 1);
   --edge: 20px;
   --big: clamp(26px, 8.6vw, 40px);
 }
 * { box-sizing: border-box; margin: 0; }
-html { background: var(--plum); color: var(--pink); -webkit-text-size-adjust: 100%; }
+html { background: var(--navy); color: var(--text); -webkit-text-size-adjust: 100%; }
 body { font: 400 17px/1.45 Schibsted, system-ui, sans-serif; }
-a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .28em; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .28em; transition: text-decoration-thickness .18s, background-color .18s; }
 a:hover { text-decoration-thickness: 4px; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 #projects:focus { outline: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.skip { position: absolute; left: var(--edge); top: -80px; z-index: 3; padding: 12px 16px; background: var(--pink); color: var(--plum); }
+.skip { position: absolute; left: var(--edge); top: -80px; z-index: 3; padding: 12px 16px; background: var(--text); color: var(--navy); }
 .skip:focus { top: 8px; }
 
 header { padding: 8px var(--edge) 0; }
@@ -36,13 +37,15 @@ footer .big { font-size: clamp(28px, 4.2vw, 76px); }
 button.word {
   position: relative; display: inline; padding: 0; border: 0; border-radius: 0; background: none; font-style: italic; cursor: pointer;
   text-indent: 0; white-space: nowrap; box-shadow: inset 0 -.12em var(--amber); touch-action: manipulation;
+  isolation: isolate; transition: color .2s, box-shadow .2s;
 }
 button.word::after { content: ""; position: absolute; inset: -4px -6px; }
 @media (hover: hover) { button.word:hover { box-shadow: inset 0 -.24em var(--amber); } }
-button.word[aria-pressed="true"] { color: var(--plum); box-shadow: none; isolation: isolate; }
+button.word[aria-pressed="true"] { color: var(--navy); box-shadow: inset 0 0 var(--amber); }
 /* Starts below the top of the line so it never covers a descender from the line above */
-button.word[aria-pressed="true"]::before { content: ""; position: absolute; z-index: -1; inset: .3em -.12em -.02em; background: var(--amber); }
-button.word:focus-visible { outline-color: var(--pink); outline-offset: 5px; }
+button.word::before { content: ""; position: absolute; z-index: -1; inset: .3em -.12em -.02em; background: var(--amber); opacity: 0; transition: opacity .2s; }
+button.word[aria-pressed="true"]::before { opacity: 1; }
+button.word:focus-visible { outline-color: var(--text); outline-offset: 5px; }
 
 .school { margin-top: 20px; font-size: 18px; text-wrap: balance; }
 .under { margin-top: 4px; }
@@ -50,31 +53,42 @@ button.word:focus-visible { outline-color: var(--pink); outline-offset: 5px; }
 
 /* The wall: flush tiles, caption on a solid ground that alternates by position */
 .wall { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr; }
-.tile { position: relative; display: grid; grid-template-rows: auto 1fr; min-width: 0; background: var(--wall); }
-.tile:nth-child(even) { background: var(--wall-2); }
-.pic { aspect-ratio: 16 / 10; overflow: hidden; background: #fff; }
-.pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, left top); }
+.tile { position: relative; display: grid; grid-template-rows: auto 1fr; min-width: 0; --ground: var(--wall); --lit: #1f4687; background: var(--ground); transition: background-color .22s; }
+.tile:nth-child(even) { --ground: var(--wall-2); --lit: #193a74; }
+.pic { aspect-ratio: 16 / 10; overflow: hidden; background: var(--wall-2); }
+.pic > * { display: block; width: 100%; height: 100%; transition: transform .35s var(--ease); }
+.pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+/* Some slots have their own version of the picture, shown instead of the usual one */
+.pic .alt { display: none; }
+[data-slot="lead"] .alt[data-for="lead"], [data-slot="narrow"] .alt[data-for="narrow"] { display: block; }
+[data-slot="lead"] .alt[data-for="lead"] ~ *, [data-slot="narrow"] .alt[data-for="narrow"] ~ * { display: none; }
 [data-slot="lead"] .pic { aspect-ratio: 3 / 4; }
 [data-slot="lead"] h3 { font-size: 38px; line-height: 1.1; }
 .pic.chart, [data-slot="lead"] .pic.chart { aspect-ratio: auto; background: var(--chart); }
 .pic.chart img { object-fit: contain; }
-.pic.duo { display: grid; grid-template-columns: 55fr 45fr; grid-template-rows: 100%; }
+.pic .duo { display: grid; grid-template-columns: 55fr 45fr; grid-template-rows: 100%; }
 .say { padding: 20px var(--edge) 28px; }
 .say p + p { margin-top: 10px; }
 .tile h3 { margin-bottom: 8px; font: 600 26px/1.16 Besley, Georgia, serif; letter-spacing: -.01em; text-wrap: balance; }
 .tile h3 a::after { content: ""; position: absolute; inset: 0; } /* the whole tile opens the project */
-.tile:has(h3 a:focus-visible) { outline: 3px solid var(--pink); outline-offset: -6px; }
-.tile.match:has(h3 a:focus-visible) { outline-color: var(--plum); }
+.tile:has(h3 a:focus-visible) { outline: 3px solid var(--text); outline-offset: -6px; }
+.tile.match:has(h3 a:focus-visible) { outline-color: var(--navy); }
 .tile h3 a:focus-visible { outline: none; }
 .one { font-size: 19px; line-height: 1.36; }
 .who { font-weight: 650; text-wrap: balance; }
 .links { display: flex; flex-wrap: wrap; column-gap: 24px; }
 .links a { position: relative; display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
-.tile.words { background: var(--berry-2); align-content: end; grid-template-rows: auto; }
+.tile.words { --ground: var(--blue); align-content: end; grid-template-rows: auto; }
 .tile.words h3 { font-size: 22px; }
 .tile.words .one { font-size: 17px; }
-.tile.match, .tile.match.words { background: var(--amber); color: var(--plum); }
-.tile.match:nth-child(even) { background: var(--amber-2); }
+.tile.match { --ground: var(--amber); --lit: #ffbf5e; color: var(--navy); }
+.tile.match:nth-child(even) { --ground: var(--amber-2); --lit: #ffcd80; }
+.tile:has(h3 a:focus-visible) { background: var(--lit); }
+.tile:has(h3 a:focus-visible) .pic > * { transform: scale(1.025); }
+@media (hover: hover) {
+  .tile:hover { background: var(--lit); }
+  .tile:hover .pic > * { transform: scale(1.025); }
+}
 
 /* Everything that is words: a large name on the left, text on the right */
 .plain { padding: 48px var(--edge) 0; }
@@ -102,7 +116,7 @@ figure img { display: block; width: 100%; height: auto; }
 .pair { display: grid; gap: 28px; padding: 28px var(--edge); background: var(--wall-2); }
 .pair figure { margin: 0; background: none; }
 .pair img { width: 100%; }
-.pair figure:first-child img { max-width: 360px; }
+.pair figure:first-child .grow { max-width: 360px; }
 .pair figcaption { padding: 12px 0 0; font-size: 16px; }
 .won h2 { font: 560 30px/1.16 Besley, Georgia, serif; letter-spacing: -.018em; text-wrap: balance; }
 .won p { margin-top: 14px; font-size: 18px; line-height: 1.5; }
@@ -110,17 +124,20 @@ figcaption small { display: block; margin-top: 6px; font-size: 14px; }
 figcaption { padding: 14px var(--edge) 18px; font-size: 16px; }
 .plain + figure { margin-top: 48px; }
 .facts { padding: 16px var(--edge) 0; }
-pre { margin-top: 20px; padding: 20px; overflow-x: auto; background: var(--berry-2); font: 600 clamp(15px, 4.1vw, 24px)/1.5 ui-monospace, Menlo, Consolas, monospace; }
-.decision { margin-top: 48px; padding: 44px var(--edge) 48px; background: var(--berry-2); }
+pre { margin-top: 20px; padding: 20px; overflow-x: auto; background: var(--blue); font: 600 clamp(15px, 4.1vw, 24px)/1.5 ui-monospace, Menlo, Consolas, monospace; }
+.decision { margin-top: 48px; padding: 44px var(--edge) 48px; background: var(--blue); }
 .decision h2 { max-width: 17em; font: 560 clamp(30px, 4.2vw, 62px)/1.16 Besley, Georgia, serif; letter-spacing: -.02em; text-wrap: balance; }
 .decision h2 span, .next span { display: block; margin-bottom: 10px; font: 650 17px/1.4 Schibsted, system-ui, sans-serif; letter-spacing: 0; }
 .decision p { max-width: 36em; margin-top: 18px; font-size: 18px; line-height: 1.5; }
 .text .credit { margin-top: 24px; font-size: 16px; }
 .next { display: grid; margin-top: 56px; }
 .next a { display: block; padding: 28px var(--edge); background: var(--wall); }
+.next b { transition: text-decoration-thickness .18s; }
+@media (hover: hover) { .next a:hover { background: #1f4687; } .next a:hover b { text-decoration-thickness: 4px; } }
 .next a:first-child { text-decoration: none; font: 560 clamp(26px, 3.4vw, 48px)/1.2 Besley, Georgia, serif; }
 .next b { font-weight: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 .next a + a { padding-block: 18px; background: var(--wall-2); }
+@media (hover: hover) { .next a + a:hover { background: #193a74; } }
 .next a:focus-visible { outline-offset: -6px; }
 
 footer { padding: 64px var(--edge) 64px; font-size: 18px; }
@@ -152,10 +169,10 @@ footer a { display: inline-block; padding: 10px 0; }
   [data-slot="lead"], [data-slot="full"] { grid-column: span 12; }
   [data-slot="wide"], [data-slot="large"] { grid-column: span 7; }
   [data-slot="narrow"], [data-slot="small"] { grid-column: span 5; }
-  .tile .pic { aspect-ratio: auto; height: 36vw; }
+  .tile .pic { aspect-ratio: auto; height: 32vw; }
   .tile[data-slot="lead"] .pic { height: 56vw; }
   /* The robot needs 0.68 of the height as its width to stay whole; the banner takes the rest */
-  [data-slot="small"] .pic.duo { grid-template-columns: 24.5vw 1fr; }
+  [data-slot="small"] .duo { grid-template-columns: 21.8vw 1fr; }
   .pair { grid-template-columns: 240fr 285fr; max-width: none; padding-block: 48px; }
   .won { grid-column: 1 / -1; }
   .won h2 { font-size: clamp(34px, 3.9vw, 64px); }
@@ -181,9 +198,8 @@ footer a { display: inline-block; padding: 10px 0; }
 @media (min-width: 1100px) {
   [data-slot="large"] { grid-column: span 8; }
   [data-slot="small"] { grid-column: span 4; }
-  .tile .pic { height: 32vw; }
   .tile[data-slot="large"] .pic, .tile[data-slot="small"] .pic { height: 28vw; }
-  [data-slot="small"] .pic.duo { grid-template-columns: 19.1vw 1fr; }
+  [data-slot="small"] .duo { grid-template-columns: 19.1vw 1fr; }
   .tile[data-slot="lead"] { grid-template-columns: 2fr 1fr; grid-template-rows: auto; grid-row: span 1; }
   .tile[data-slot="lead"] .pic { height: 42vw; }
   .tile[data-slot="lead"] .say { align-self: end; padding: 32px 36px 40px; }
@@ -198,4 +214,22 @@ footer a { display: inline-block; padding: 10px 0; }
   .won { grid-column: auto; container-type: inline-size; min-height: min(480px, 33.3vw); align-self: start; display: flex; flex-direction: column; justify-content: center; }
   .won h2 { font-size: 14cqw; line-height: 1.1; }
   .won p { max-width: none; margin-top: 24px; font-size: clamp(21px, 7.4cqw, 32px); line-height: 1.42; }
+}
+
+/* Between pages: a short cross-fade, with the project's picture growing into place. Browsers without this just load the page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+.grow { view-transition-name: var(--grow); view-transition-class: grow; }
+::view-transition { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+::view-transition-group(.grow) { animation-duration: .34s; animation-timing-function: var(--ease); overflow: clip; }
+/* The old picture stays solid while the new one fades in over it, so there is never a gap if the new one is still arriving */
+::view-transition-image-pair(.grow) { isolation: auto; }
+::view-transition-old(.grow), ::view-transition-new(.grow) { height: 100%; object-fit: cover; object-position: top; mix-blend-mode: normal; animation-duration: .22s; }
+::view-transition-old(.grow):not(:only-child) { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; }
+  .tile:hover .pic > *, .tile:has(h3 a:focus-visible) .pic > * { transform: none; }
 }

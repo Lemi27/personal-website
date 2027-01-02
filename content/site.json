@@ -40,7 +40,7 @@
         { "label": "Read the code", "href": "https://github.com/Lemi27/study-runner" }
       ],
       "images": [
-        { "src": "study-runner-gate", "focus": "50% 0", "alt": "Study Runner: a character with a backpack runs toward a study gate with three doors marked A, B and C", "note": "A study gate, a few steps before the question." },
+        { "src": "study-runner-gate", "shapes": { "any": { "640": "study-runner-gate-wide" }, "lead": { "0": "study-runner-gate-tall", "640": "study-runner-gate-wide", "1100": "study-runner-gate" } }, "alt": "Study Runner: a character with a backpack runs toward a study gate with three doors marked A, B and C", "note": "A study gate, a few steps before the question." },
         { "src": "study-runner-question", "alt": "The question 7 plus 5 at a study gate, with the answers 12, 9 and 11", "note": "The gate asks a card from your deck. Each door is an answer." }
       ]
     },
@@ -97,7 +97,7 @@
       "links": [],
       "credit": "This was coursework. It isn't an official United Way product.",
       "images": [
-        { "src": "volunteerhub-completed", "alt": "The completed shifts list: one shift already reviewed and one with a Write Review button", "note": "Completed shifts. All names and shifts are made-up sample data." },
+        { "src": "volunteerhub-completed", "shapes": { "any": { "640": "volunteerhub-completed-wide" }, "narrow": { "640": "volunteerhub-completed-narrow" } }, "alt": "The completed shifts list, with a shift already reviewed and one with a Write Review button", "note": "Completed shifts. All names and shifts are made-up sample data." },
         { "src": "volunteerhub-review", "alt": "The form for reviewing a shift, with five stars and a text box", "note": "The review form, with made-up sample data." }
       ]
     },
@@ -122,7 +122,7 @@
       "stack": ["JavaScript", "Node.js", "Express", "MongoDB", "Bootstrap", "Gemini API"],
       "links": [{ "label": "Read the code", "href": "https://github.com/Lemi27/GDSC-Hacks-2025" }],
       "images": [
-        { "src": "campus-connect-profile", "focus": "left bottom", "alt": "A Campus Connect profile page for a made-up student called Avery Example", "note": "A profile page, with a made-up student. The matching page needs an API key, so it isn't shown." },
+        { "src": "campus-connect-profile", "shapes": { "any": { "640": "campus-connect-profile-wide", "1100": "campus-connect-profile-large" }, "narrow": { "640": "campus-connect-profile-narrow" } }, "alt": "A Campus Connect profile page for a made-up student called Avery Example", "note": "A profile page, with a made-up student. The matching page needs an API key, so it isn't shown." },
         { "src": "campus-connect-edit", "alt": "Part of the edit form: neatness 8, noise level 3, budget 750 and a made-up student's interests", "note": "The part of the profile the matching compares, with made-up answers." }
       ]
     },

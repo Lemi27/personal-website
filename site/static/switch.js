@@ -43,7 +43,9 @@
   }
 
   function pick(kind) {
-    const before = new Map(tiles.map((t) => [t, t.getBoundingClientRect()])); // includes any move still running
+    // Where each tile is and what colour it has now, including any change still running
+    const look = (t) => { const s = getComputedStyle(t); return { backgroundColor: s.backgroundColor, color: s.color }; };
+    const before = new Map(tiles.map((t) => [t, { box: t.getBoundingClientRect(), look: look(t) }]));
     for (const t of tiles) for (const a of t.getAnimations()) a.cancel();
     picked = kind;
     arrange();
@@ -54,9 +56,23 @@
     if (still.matches) return;
     for (const t of tiles) {
       const a = before.get(t), b = t.getBoundingClientRect();
-      const x = a.left - b.left, y = a.top - b.top;
-      if (Math.abs(x) + Math.abs(y) < 1) continue;
-      t.animate([{ transform: `translate(${x}px, ${y}px)` }, { transform: "none" }], { duration: 340, easing: "cubic-bezier(.2,.8,.2,1)" });
+      const x = a.box.left - b.left, y = a.box.top - b.top;
+      t.animate([{ transform: `translate(${x}px, ${y}px)`, ...a.look }, { transform: "none", ...look(t) }], { duration: 340, easing: "cubic-bezier(.2,.8,.2,1)" });
     }
   }
+
+  // Pictures for the other orders, once the page itself has finished loading
+  const later = window.requestIdleCallback ?? ((f) => setTimeout(f, 300));
+  addEventListener("load", () => later(() => { for (const img of wall.querySelectorAll(".alt img, .alt ~ picture img")) img.loading = "eager"; }));
+
+  // Someone about to open a project: fetch its first picture, so it's ready to grow into place
+  const warm = (e) => {
+    const pic = e.target.closest?.(".tile")?.querySelector("[data-next]");
+    if (!pic) return;
+    const img = new Image();
+    img.sizes = "(min-width: 1100px) 75vw, 100vw";
+    img.srcset = pic.dataset.next;
+    delete pic.dataset.next;
+  };
+  for (const type of ["pointerover", "focusin", "touchstart"]) wall.addEventListener(type, warm, { passive: true });
 })();
